@@ -2172,6 +2172,10 @@ void main() {
 #endif
 			blur_shadow(shadow);
 
+			if (bool(directional_lights.data[i].flags & LIGHT_FLAGS_SHADOW_INVERTED)) {
+				shadow = half(1.0) - shadow;
+			}
+
 			vec3 tint = vec3(1.0);
 #ifdef DEBUG_DRAW_PSSM_SPLITS
 			if (-vertex.z < directional_lights.data[i].shadow_split_offsets.x) {

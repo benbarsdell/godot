@@ -2244,6 +2244,14 @@
 				If [code]true[/code], reverses the backface culling of the mesh. This can be useful when you have a flat mesh that has a light behind it. If you need to cast a shadow on both sides of the mesh, set the mesh to use double-sided shadows with [method instance_geometry_set_cast_shadows_setting]. Equivalent to [member Light3D.shadow_reverse_cull_face].
 			</description>
 		</method>
+		<method name="light_set_shadow_inverted">
+			<return type="void" />
+			<param index="0" name="light" type="RID" />
+			<param index="1" name="enabled" type="bool" />
+			<description>
+				If [code]true[/code], swaps the lit vs. shadowed regions of the light. Equivalent to [member Light3D.shadow_inverted].
+			</description>
+		</method>
 		<method name="light_set_shadow">
 			<return type="void" />
 			<param index="0" name="light" type="RID" />
@@ -5143,7 +5151,10 @@
 		<constant name="LIGHT_PARAM_INTENSITY" value="20" enum="LightParam">
 			Constant representing the intensity of the light, measured in Lumens when dealing with a [SpotLight3D] or [OmniLight3D], or measured in Lux with a [DirectionalLight3D]. Only used when [member ProjectSettings.rendering/lights_and_shadows/use_physical_light_units] is [code]true[/code].
 		</constant>
-		<constant name="LIGHT_PARAM_MAX" value="21" enum="LightParam">
+		<constant name="LIGHT_PARAM_FLAGS" value="21" enum="LightParam">
+			Bitmask of rendering options for the light. Currently only supports bit 0 = LIGHT_FLAGS_SHADOW_INVERTED, which swaps the lit/shadowed regions.
+		</constant>
+		<constant name="LIGHT_PARAM_MAX" value="22" enum="LightParam">
 			Represents the size of the [enum LightParam] enum.
 		</constant>
 		<constant name="LIGHT_BAKE_DISABLED" value="0" enum="LightBakeMode">

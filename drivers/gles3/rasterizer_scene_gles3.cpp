@@ -1749,6 +1749,8 @@ void RasterizerSceneGLES3::_setup_lights(const RenderDataGLES3 *p_render_data, b
 					index = MAX_DIRECTIONAL_LIGHTS - 1 - r_directional_shadow_count;
 				}
 				DirectionalLightData &light_data = scene_state.directional_lights[index];
+				GLES3::Light *light = light_storage->get_light(li->light);
+				ERR_FAIL_NULL(light);
 
 				Transform3D light_transform = li->transform;
 
@@ -1789,6 +1791,8 @@ void RasterizerSceneGLES3::_setup_lights(const RenderDataGLES3 *p_render_data, b
 				light_data.shadow_opacity = (p_using_shadows && light_storage->light_has_shadow(base))
 						? light_storage->light_get_param(base, RSE::LIGHT_PARAM_SHADOW_OPACITY)
 						: 0.0;
+
+				light_data.flags = light->flags;
 
 				if (has_shadow) {
 					DirectionalShadowData &shadow_data = scene_state.directional_shadows[MAX_DIRECTIONAL_LIGHTS - 1 - r_directional_shadow_count];
@@ -2118,6 +2122,8 @@ void RasterizerSceneGLES3::_setup_lights(const RenderDataGLES3 *p_render_data, b
 				GLES3::MaterialStorage::store_transform(proj, shadow_data.shadow_matrix);
 			}
 		}
+
+		light_data.flags = light->flags;
 	}
 
 	// TODO, to avoid stalls, should rotate between 3 buffers based on frame index.

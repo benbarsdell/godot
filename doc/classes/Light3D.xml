@@ -133,6 +133,9 @@
 		</member>
 		<member name="shadow_transmittance_bias" type="float" setter="set_param" getter="get_param" default="0.05">
 		</member>
+		<member name="shadow_inverted" type="bool" setter="set_shadow_inverted" getter="get_shadow_inverted" default="false">
+			If [code]true[/code], swaps the lit vs. shadowed regions of the light. This can be useful for certain effects or for injecting dynamic shadows into scenes without adding illumination (when combined with [member light_negative]).
+		</member>
 	</members>
 	<constants>
 		<constant name="PARAM_ENERGY" value="0" enum="Param">

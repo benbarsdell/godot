@@ -276,6 +276,10 @@ enum LightBakeMode {
 	LIGHT_BAKE_DYNAMIC,
 };
 
+enum LightFlags {
+	LIGHT_FLAGS_SHADOW_INVERTED = 1 << 0,
+};
+
 enum LightOmniShadowMode {
 	LIGHT_OMNI_SHADOW_DUAL_PARABOLOID,
 	LIGHT_OMNI_SHADOW_CUBE,

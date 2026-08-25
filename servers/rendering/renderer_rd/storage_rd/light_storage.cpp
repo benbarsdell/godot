@@ -322,6 +322,17 @@ void LightStorage::light_set_reverse_cull_face_mode(RID p_light, bool p_enabled)
 	light->dependency.changed_notify(Dependency::DEPENDENCY_CHANGED_LIGHT);
 }
 
+void LightStorage::light_set_shadow_inverted(RID p_light, bool p_enabled) {
+	Light *light = light_owner.get_or_null(p_light);
+	ERR_FAIL_NULL(light);
+
+	const uint32_t mask = RSE::LIGHT_FLAGS_SHADOW_INVERTED;
+	light->flags = (light->flags & ~mask) | (p_enabled & mask);
+
+	light->version++;
+	light->dependency.changed_notify(Dependency::DEPENDENCY_CHANGED_LIGHT);
+}
+
 void LightStorage::light_set_shadow_caster_mask(RID p_light, uint32_t p_caster_mask) {
 	Light *light = light_owner.get_or_null(p_light);
 	ERR_FAIL_NULL(light);
@@ -862,6 +873,8 @@ void LightStorage::update_light_buffers(RenderDataRD *p_render_data, const Paged
 					light_data.fade_to = -light_data.shadow_split_offsets[limit];
 				}
 
+				light_data.flags = light->flags;
+
 				r_directional_light_count++;
 			} break;
 			case RSE::LIGHT_OMNI: {
@@ -1234,6 +1247,8 @@ void LightStorage::update_light_buffers(RenderDataRD *p_render_data, const Paged
 		} else {
 			light_data.shadow_opacity = 0.0;
 		}
+
+		light_data.flags = light->flags;
 
 		light_instance->cull_mask = light->cull_mask;
 

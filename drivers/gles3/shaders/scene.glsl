@@ -312,6 +312,8 @@ struct DirectionalLightData {
 	mediump float shadow_opacity;
 	mediump float specular;
 	highp uint mask;
+	lowp vec3 pad;
+	highp uint flags;
 };
 
 layout(std140) uniform DirectionalLights { // ubo:8
@@ -341,7 +343,8 @@ struct LightData { // This structure needs to be as packed as possible.
 	mediump float specular_amount;
 	mediump float shadow_opacity;
 
-	lowp vec3 pad;
+	lowp vec2 pad;
+	highp uint flags;
 	lowp uint bake_mode;
 
 	mediump vec4 area_width;
@@ -1280,6 +1283,8 @@ uniform highp uint model_flags;
 #define DIRECTIONAL_LIGHT_BAKE_STATIC uint(1 << 1)
 #define DIRECTIONAL_LIGHT_BAKE_DYNAMIC uint(1 << 2)
 
+#define LIGHT_FLAGS_SHADOW_INVERTED uint(1 << 0)
+
 #ifndef MODE_RENDER_DEPTH
 #ifdef USE_VERTEX_LIGHTING
 in vec3 diffuse_light_interp;
@@ -1303,6 +1308,8 @@ struct DirectionalLightData {
 	mediump float shadow_opacity;
 	mediump float specular;
 	highp uint mask;
+	lowp vec3 pad;
+	highp uint flags;
 };
 
 layout(std140) uniform DirectionalLights { // ubo:8
@@ -1334,7 +1341,8 @@ struct LightData { // This structure needs to be as packed as possible.
 	mediump float specular_amount;
 	mediump float shadow_opacity;
 
-	lowp vec3 pad;
+	lowp vec2 pad;
+	highp uint flags;
 	lowp uint bake_mode;
 
 	mediump vec4 area_width;
@@ -3133,6 +3141,9 @@ void main() {
 #endif
 
 	directional_shadow = mix(1.0, directional_shadow, directional_lights[directional_shadow_index].shadow_opacity);
+	if (bool(directional_lights[directional_shadow_index].flags & LIGHT_FLAGS_SHADOW_INVERTED)) {
+		directional_shadow = 1.0 - directional_shadow;
+	}
 
 #else
 	float directional_shadow = 1.0f;
@@ -3172,6 +3183,9 @@ void main() {
 	vec3 light_ray = ((positional_shadows[positional_shadow_index].shadow_matrix * vec4(shadow_coord.xyz, 1.0))).xyz;
 	omni_shadow = texture(omni_shadow_texture, vec4(light_ray, 1.0 - length(light_ray) * omni_lights[omni_light_index].inv_radius));
 	omni_shadow = mix(1.0, omni_shadow, omni_lights[omni_light_index].shadow_opacity);
+	if (bool(omni_lights[omni_light_index].flags & LIGHT_FLAGS_SHADOW_INVERTED)) {
+		omni_shadow = 1.0 - omni_shadow;
+	}
 #endif // SHADOWS_DISABLED
 
 #ifndef USE_VERTEX_LIGHTING
@@ -3202,6 +3216,9 @@ void main() {
 #ifndef SHADOWS_DISABLED
 	spot_shadow = sample_shadow(spot_shadow_texture, positional_shadows[positional_shadow_index].shadow_atlas_pixel_size, shadow_coord);
 	spot_shadow = mix(1.0, spot_shadow, spot_lights[spot_light_index].shadow_opacity);
+	if (bool(spot_lights[spot_light_index].flags & LIGHT_FLAGS_SHADOW_INVERTED)) {
+		spot_shadow = 1.0 - spot_shadow;
+	}
 #endif // SHADOWS_DISABLED
 
 #ifndef USE_VERTEX_LIGHTING

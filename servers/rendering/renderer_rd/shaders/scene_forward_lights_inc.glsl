@@ -626,6 +626,9 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 			shadow = mix(half(1.0), sample_omni_pcf_shadow(shadow_atlas, omni_lights.data[idx].soft_shadow_scale / shadow_sample.z, pos, uv_rect, flip_offset, depth, taa_frame_count), half(omni_lights.data[idx].shadow_opacity));
 		}
 	}
+	if (bool(omni_lights.data[idx].flags & LIGHT_FLAGS_SHADOW_INVERTED)) {
+		shadow = half(1.0) - shadow;
+	}
 #endif
 
 	vec3 color = omni_lights.data[idx].color;
@@ -880,6 +883,9 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 			shadow = mix(half(1.0), sample_pcf_shadow(shadow_atlas, spot_lights.data[idx].soft_shadow_scale * scene_data_block.data.shadow_atlas_pixel_size, shadow_uv, taa_frame_count), half(spot_lights.data[idx].shadow_opacity));
 		}
 	}
+	if (bool(spot_lights.data[idx].flags & LIGHT_FLAGS_SHADOW_INVERTED)) {
+		shadow = half(1.0) - shadow;
+	}
 #endif // SHADOWS_DISABLED
 
 	vec3 color = spot_lights.data[idx].color;
@@ -1120,6 +1126,9 @@ void light_process_area(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 			depth = 1.0 - depth;
 			shadow = mix(half(1.0), sample_omni_pcf_shadow(shadow_atlas, area_lights.data[idx].soft_shadow_scale / shadow_sample.z, pos, uv_rect, vec2(0), depth, taa_frame_count), half(area_lights.data[idx].shadow_opacity));
 		}
+	}
+	if (bool(area_lights.data[idx].flags & LIGHT_FLAGS_SHADOW_INVERTED)) {
+		shadow = half(1.0) - shadow;
 	}
 #endif
 	light_attenuation_ltc = light_attenuation_ltc * shadow;

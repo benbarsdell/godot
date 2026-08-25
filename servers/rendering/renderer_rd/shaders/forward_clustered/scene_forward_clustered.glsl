@@ -2702,6 +2702,10 @@ void fragment_shader(in SceneData scene_data) {
 
 			blur_shadow(shadow);
 
+			if (bool(directional_lights.data[i].flags & LIGHT_FLAGS_SHADOW_INVERTED)) {
+				shadow = 1.0 - shadow;
+			}
+
 #ifdef DEBUG_DRAW_PSSM_SPLITS
 			vec3 tint = vec3(1.0);
 			if (-vertex.z < directional_lights.data[i].shadow_split_offsets.x) {

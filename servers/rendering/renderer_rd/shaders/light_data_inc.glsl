@@ -2,6 +2,8 @@
 #define LIGHT_BAKE_STATIC 1
 #define LIGHT_BAKE_DYNAMIC 2
 
+#define LIGHT_FLAGS_SHADOW_INVERTED uint(1 << 0)
+
 struct LightData { //this structure needs to be as packed as possible
 	vec3 position;
 	float inv_radius;
@@ -20,7 +22,8 @@ struct LightData { //this structure needs to be as packed as possible
 
 	float specular_amount;
 	float shadow_opacity;
-	float pad[2];
+	uint flags; // Bitmask of LIGHT_FLAGS_ values
+	float pad;
 
 	vec4 atlas_rect; // rect in the shadow atlas
 	mat4 shadow_matrix;
@@ -72,7 +75,8 @@ struct DirectionalLightData {
 	float shadow_opacity;
 	float fade_from;
 	float fade_to;
-	uvec2 pad;
+	uint flags; // Bitmask of LIGHT_FLAGS_ values
+	uint pad;
 	uint bake_mode;
 	float volumetric_fog_energy;
 	vec4 shadow_bias;

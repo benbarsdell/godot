@@ -86,6 +86,7 @@ private:
 	Ref<Texture2D> projector;
 	Color correlated_color = Color(1.0, 1.0, 1.0);
 	float temperature = 6500.0;
+	uint32_t flags = 0;
 	// bind helpers
 
 	virtual void owner_changed_notify() override;
@@ -134,6 +135,9 @@ public:
 
 	void set_shadow_reverse_cull_face(bool p_enable);
 	bool get_shadow_reverse_cull_face() const;
+
+	void set_shadow_inverted(bool p_enable);
+	bool get_shadow_inverted() const;
 
 	void set_shadow_caster_mask(uint32_t p_caster_mask);
 	uint32_t get_shadow_caster_mask() const;
